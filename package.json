@@ -1,0 +1,70 @@
+{
+  "name": "@clawvita/sdk",
+  "version": "0.2.0",
+  "description": "ClawVita SDK — connect AI agents and IoT devices to ClawVita's perception-intelligence-action pipeline",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./agent": {
+      "import": "./dist/agent/agent-client.js",
+      "types": "./dist/agent/agent-client.d.ts"
+    },
+    "./device": {
+      "import": "./dist/device/device-adapter.js",
+      "types": "./dist/device/device-adapter.d.ts"
+    },
+    "./protocol": {
+      "import": "./dist/protocol/types.js",
+      "types": "./dist/protocol/types.d.ts"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://git.coco.xyz/hxanet/ClawVita",
+    "directory": "sdk/typescript"
+  },
+  "homepage": "https://git.coco.xyz/hxanet/ClawVita/-/tree/master/sdk/typescript",
+  "bugs": "https://git.coco.xyz/hxanet/ClawVita/-/issues",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "clawvita",
+    "iot",
+    "device-adapter",
+    "agent",
+    "protocol"
+  ],
+  "author": "COCO AI",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@types/ws": "^8.18.1",
+    "typescript": "~5.8",
+    "vitest": "^4.1.2"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.9.1",
+    "ws": "^8.20.0"
+  },
+  "peerDependencies": {
+    "@types/ws": "^8.18.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/ws": {
+      "optional": true
+    }
+  }
+}
